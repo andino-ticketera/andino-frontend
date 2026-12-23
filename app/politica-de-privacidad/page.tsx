@@ -15,6 +15,19 @@ const paragraph: React.CSSProperties = {
   marginBottom: "0.75rem",
 };
 
+// Datos del responsable y de publicación. Completar cuando estén disponibles;
+// mientras un campo esté vacío, la página muestra "A completar".
+const DATOS_LEGALES = {
+  version: "1.1",
+  fechaPublicacion: "",
+  responsable: "", // Nombre y apellido o razón social (persona humana o jurídica)
+  cuit: "",
+  domicilioLegal: "",
+  registroAAIP: "", // N.º de inscripción de la base de datos ante la AAIP
+};
+
+const valorOPendiente = (valor: string) => valor || "A completar";
+
 export default function PoliticaPrivacidadPage() {
   return (
     <div>
@@ -55,8 +68,48 @@ export default function PoliticaPrivacidadPage() {
             Política de Privacidad
           </h1>
           <p style={{ ...paragraph, color: "var(--text-disabled)" }}>
-            Versión 1.1
+            Versión {DATOS_LEGALES.version} — Fecha de publicación:{" "}
+            {valorOPendiente(DATOS_LEGALES.fechaPublicacion)}
           </p>
+
+          <dl
+            style={{
+              margin: "1.5rem 0 0",
+              padding: "1rem 1.25rem",
+              border: "1px solid var(--border-color)",
+              borderRadius: "var(--radius-md)",
+              fontSize: "var(--font-sm)",
+              color: "var(--text-secondary)",
+              lineHeight: 1.7,
+            }}
+          >
+            <div>
+              <dt style={{ display: "inline", fontWeight: 700 }}>Responsable: </dt>
+              <dd style={{ display: "inline", margin: 0 }}>
+                {valorOPendiente(DATOS_LEGALES.responsable)}
+              </dd>
+            </div>
+            <div>
+              <dt style={{ display: "inline", fontWeight: 700 }}>CUIT: </dt>
+              <dd style={{ display: "inline", margin: 0 }}>
+                {valorOPendiente(DATOS_LEGALES.cuit)}
+              </dd>
+            </div>
+            <div>
+              <dt style={{ display: "inline", fontWeight: 700 }}>Domicilio legal: </dt>
+              <dd style={{ display: "inline", margin: 0 }}>
+                {valorOPendiente(DATOS_LEGALES.domicilioLegal)}
+              </dd>
+            </div>
+            <div>
+              <dt style={{ display: "inline", fontWeight: 700 }}>
+                Registro de base de datos (AAIP):{" "}
+              </dt>
+              <dd style={{ display: "inline", margin: 0 }}>
+                {valorOPendiente(DATOS_LEGALES.registroAAIP)}
+              </dd>
+            </div>
+          </dl>
 
           <h2 style={sectionTitle}>1. Responsable del tratamiento</h2>
           <p style={paragraph}>
